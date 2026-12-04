@@ -140,3 +140,9 @@ npm run preview
 La connexion utilise uniquement les identifiants saisis, sans raccourcis ni mots de passe de démonstration.
 
 Le fond de carte utilise les tuiles standard OpenStreetMap, sans clé API. Attribution visible, zoom limité à 19. Conditions du service : https://operations.osmfoundation.org/policies/tiles/.
+
+## Dashboard en temps réel
+
+La subscription `dashboardMisAJour`, réservée aux opérateurs et administrateurs, signale les changements après journalisation. Le dashboard relit les indicateurs, les alertes récentes et le journal sans cache serveur. Les rafraîchissements sont regroupés et une nouvelle lecture est faite si un changement arrive pendant une requête.
+
+Une resynchronisation est faite après reconnexion et retour sur l’onglet. Une lecture toutes les 30 secondes reste active en secours. Le statut affiché reflète la connexion WebSocket. Les deux applications doivent être mises à jour ensemble.

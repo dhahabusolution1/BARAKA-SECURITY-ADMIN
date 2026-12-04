@@ -582,3 +582,9 @@ export const ALERTE_MISE_A_JOUR_SUBSCRIPTION = gql`
     }
   }
 `;
+
+export const DASHBOARD_MIS_A_JOUR_SUBSCRIPTION = gql`
+  subscription DashboardMisAJour {
+    dashboardMisAJour
+  }
+`;

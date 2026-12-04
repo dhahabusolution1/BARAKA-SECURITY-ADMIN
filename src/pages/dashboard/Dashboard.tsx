@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useRealtimeStore } from '../../stores/realtimeStore';
+import { createDashboardRefresh } from '../../lib/dashboardRefresh';
 import { useQuery, useSubscription } from '@apollo/client/react';
 import {
   GET_DASHBOARD_OPS_QUERY,
-  NOUVELLE_ALERTE_SUBSCRIPTION,
-  ALERTE_MISE_A_JOUR_SUBSCRIPTION,
+  DASHBOARD_MIS_A_JOUR_SUBSCRIPTION,
 } from '../../graphql/operations';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -22,12 +23,35 @@ import { Link, useNavigate } from 'react-router';
 
 export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
+  const realtimeStatus = useRealtimeStore((state) => state.status);
   const { data, loading, error, refetch } = useQuery<any>(GET_DASHBOARD_OPS_QUERY, {
-    pollInterval: 15000,
+    fetchPolicy: 'cache-and-network',
+    pollInterval: 30000,
   });
-
-  useSubscription<any>(NOUVELLE_ALERTE_SUBSCRIPTION, { onData: () => refetch() });
-  useSubscription<any>(ALERTE_MISE_A_JOUR_SUBSCRIPTION, { onData: () => refetch() });
+  const refreshQueue = useRef<ReturnType<typeof createDashboardRefresh> | null>(null);
+  useEffect(() => {
+    const queue = createDashboardRefresh(() => refetch());
+    refreshQueue.current = queue;
+    return () => { queue.dispose(); refreshQueue.current = null; };
+  }, [refetch]);
+  const { error: subscriptionError } = useSubscription(DASHBOARD_MIS_A_JOUR_SUBSCRIPTION, {
+    onData: () => refreshQueue.current?.request(),
+  });
+  useEffect(() => {
+    if (realtimeStatus === 'connected') refreshQueue.current?.request();
+  }, [realtimeStatus]);
+  useEffect(() => {
+    const resync = () => {
+      if (document.visibilityState === 'visible') refreshQueue.current?.request();
+    };
+    window.addEventListener('online', resync);
+    document.addEventListener('visibilitychange', resync);
+    return () => {
+      window.removeEventListener('online', resync);
+      document.removeEventListener('visibilitychange', resync);
+    };
+  }, []);
+  const isLive = realtimeStatus === 'connected' && !subscriptionError;
 
   if (loading && !data) {
     return (
@@ -175,13 +199,13 @@ export const Dashboard: React.FC = () => {
             </span>
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-            <span className="text-xs sm:text-sm font-bold text-emerald-400 uppercase tracking-wider">
-              100% Opérationnel
+            <span className={`w-3 h-3 rounded-full shrink-0 ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+            <span className={`text-xs sm:text-sm font-bold uppercase tracking-wider ${isLive ? 'text-emerald-400' : 'text-amber-400'}`}>
+              {isLive ? 'Flux en direct' : 'Actualisation périodique'}
             </span>
           </div>
           <p className="text-[11px] text-[var(--color-brand-muted)] mt-2">
-            Serveurs, WebSockets & GPS synchronisés
+            {isLive ? 'Mise à jour automatique des alertes et des équipes' : 'Flux interrompu, nouvelle tentative de connexion en cours'}
           </p>
         </div>
       </div>
@@ -295,7 +319,7 @@ export const Dashboard: React.FC = () => {
               </Link>
             </div>
             <IncidentMap
-              incidents={d?.alertesRecentes || []}
+              incidents={(d?.alertesRecentes || []).filter((a: any) => !['RESOLUE', 'ANNULEE', 'FAUSSE_ALERTE'].includes(a.statut))}
               onSelectIncident={(id) => navigate(`/alertes/${id}`)}
               height="260px"
             />
