@@ -55,7 +55,7 @@ app/admin/
 │   │   ├── client.ts           # Configuration Apollo Client 4.2 (HTTP + WebSocket split link)
 │   │   └── operations.ts       # Requêtes, Mutations & Abonnements GraphQL
 │   ├── pages/
-│   │   ├── auth/Login.tsx              # Écran de connexion avec raccourcis de démonstration
+│   │   ├── auth/Login.tsx              # Écran de connexion
 │   │   ├── dashboard/Dashboard.tsx     # Vue principale : KPIs, alertes récentes, toasts temps réel
 │   │   ├── alertes/AlertesList.tsx     # Liste complète filtrable des alertes SOS
 │   │   ├── alertes/AlerteDetail.tsx    # Détails incident : GPS, lecteur vocal SOS, équipe, historique
@@ -137,12 +137,6 @@ npm run preview
 
 ---
 
-## 🔑 Comptes de Test Rapides
-
-Sur la page de connexion (`/login`), des boutons d'accès rapide permettent de se connecter immédiatement :
-
-* 👑 **Super Admin** : `superadmin@barakasecurity.com` / `Baraka@2026`
-* 🎧 **Opérateur 1** : `operateur1@barakasecurity.com` / `Baraka@2026`
-* 🛡️ **Admin** : `admin@barakasecurity.com` / `Baraka@2026`
+La connexion utilise uniquement les identifiants saisis, sans raccourcis ni mots de passe de démonstration.
 
 Le fond de carte utilise les tuiles standard OpenStreetMap, sans clé API. Attribution visible, zoom limité à 19. Conditions du service : https://operations.osmfoundation.org/policies/tiles/.

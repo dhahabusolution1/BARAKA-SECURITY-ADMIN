@@ -40,11 +40,6 @@ export const Login: React.FC = () => {
     loginOps({ variables: { email, motDePasse } });
   };
 
-  const fillQuick = (testEmail: string) => {
-    setEmail(testEmail);
-    setMotDePasse('Baraka@2026');
-  };
-
   return (
     <div className="min-h-screen bg-brand-gradient flex items-center justify-center p-3.5 sm:p-4 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-[var(--color-brand-gold)]/5 rounded-full blur-3xl pointer-events-none" />
@@ -122,35 +117,6 @@ export const Login: React.FC = () => {
             Se Connecter à la Centrale
           </Button>
         </form>
-
-        <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[var(--color-brand-border)] text-center">
-          <p className="text-[11px] sm:text-xs text-[var(--color-brand-muted)] mb-3">
-            Comptes de démonstration (Mot de passe: <code className="text-amber-400 font-mono">Baraka@2026</code>)
-          </p>
-          <div className="flex flex-wrap gap-2 justify-center">
-            <button
-              type="button"
-              onClick={() => fillQuick('superadmin@barakasecurity.com')}
-              className="px-2.5 py-1 text-xs bg-[var(--color-brand-elevated)] hover:bg-neutral-800 border border-[var(--color-brand-border)] hover:border-[var(--color-brand-gold)] rounded text-[var(--color-brand-cream)] transition cursor-pointer"
-            >
-              👑 SuperAdmin
-            </button>
-            <button
-              type="button"
-              onClick={() => fillQuick('operateur1@barakasecurity.com')}
-              className="px-2.5 py-1 text-xs bg-[var(--color-brand-elevated)] hover:bg-neutral-800 border border-[var(--color-brand-border)] hover:border-[var(--color-brand-gold)] rounded text-[var(--color-brand-cream)] transition cursor-pointer"
-            >
-              🎧 Opérateur 1
-            </button>
-            <button
-              type="button"
-              onClick={() => fillQuick('admin@barakasecurity.com')}
-              className="px-2.5 py-1 text-xs bg-[var(--color-brand-elevated)] hover:bg-neutral-800 border border-[var(--color-brand-border)] hover:border-[var(--color-brand-gold)] rounded text-[var(--color-brand-cream)] transition cursor-pointer"
-            >
-              🛡️ Admin
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
