@@ -22,6 +22,7 @@ import {
   Trash2,
   UserPlus,
   Smartphone,
+  Pencil,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -35,6 +36,10 @@ export const EquipesPage: React.FC = () => {
   const [activeEquipeId, setActiveEquipeId] = useState<string | null>(null);
   const [accessMembreId, setAccessMembreId] = useState<string | null>(null);
   const [accessPassword, setAccessPassword] = useState('Baraka@2026');
+
+  const [editingEquipe, setEditingEquipe] = useState<{
+    id: string; nom: string; telephone: string; zoneCouverture: string; statut: string;
+  } | null>(null);
 
   const [nom, setNom] = useState('');
   const [telephone, setTelephone] = useState('');
@@ -63,9 +68,10 @@ export const EquipesPage: React.FC = () => {
     }
   );
 
-  const [modifierEquipe] = useMutation<any>(MODIFIER_EQUIPE_MUTATION, {
+  const [modifierEquipe, { loading: loadingUpdate }] = useMutation<any>(MODIFIER_EQUIPE_MUTATION, {
     onCompleted: () => {
-      toast.success('Statut équipe mis à jour');
+      toast.success('Équipe mise à jour');
+      setEditingEquipe(null);
       refetch();
     },
     onError: (err: Error) => toast.error(err.message),
@@ -131,6 +137,25 @@ export const EquipesPage: React.FC = () => {
         },
       },
     });
+  };
+
+  const handleUpdateEquipe = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!editingEquipe || !isAdmin || loadingUpdate) return;
+    const nom = editingEquipe.nom.trim();
+    if (!nom) {
+      toast.error('Le nom de l’équipe est obligatoire');
+      return;
+    }
+    modifierEquipe({ variables: {
+      id: editingEquipe.id,
+      input: {
+        nom,
+        telephone: editingEquipe.telephone.trim(),
+        zoneCouverture: editingEquipe.zoneCouverture.trim(),
+        statut: editingEquipe.statut,
+      },
+    } });
   };
 
   const handleAddMember = (e: React.FormEvent) => {
@@ -292,6 +317,8 @@ export const EquipesPage: React.FC = () => {
 
               <div className="pt-3 border-t border-[var(--color-brand-border)] flex items-center justify-between gap-2">
                 <select
+                  disabled={!isAdmin || loadingUpdate}
+                  aria-label={`Statut de ${equipe.nom}`}
                   value={equipe.statut}
                   onChange={(e) =>
                     modifierEquipe({
@@ -306,6 +333,21 @@ export const EquipesPage: React.FC = () => {
                 </select>
 
                 {isAdmin && (
+                  <div className="flex items-center gap-1">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      icon={<Pencil className="w-3.5 h-3.5" />}
+                      onClick={() => setEditingEquipe({
+                        id: equipe.id,
+                        nom: equipe.nom,
+                        telephone: equipe.telephone || '',
+                        zoneCouverture: equipe.zoneCouverture || '',
+                        statut: equipe.statut,
+                      })}
+                    >
+                      Modifier
+                    </Button>
                   <button
                     onClick={() => {
                       if (confirm(`Supprimer l'équipe "${equipe.nom}" ?`)) {
@@ -317,12 +359,62 @@ export const EquipesPage: React.FC = () => {
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
+                  </div>
                 )}
               </div>
             </div>
           ))}
         </div>
       )}
+
+      <Modal
+        isOpen={isAdmin && editingEquipe !== null}
+        onClose={() => { if (!loadingUpdate) setEditingEquipe(null); }}
+        title="Modifier l’équipe"
+      >
+        {editingEquipe && (
+          <form onSubmit={handleUpdateEquipe} className="space-y-4">
+            {([
+              ['nom', "Nom de l’équipe *", 'text'],
+              ['telephone', 'Téléphone / Radio de liaison', 'tel'],
+              ['zoneCouverture', 'Zone de couverture', 'text'],
+            ] as const).map(([field, label, type]) => (
+              <div key={field}>
+                <label htmlFor={`edit-equipe-${field}`} className="block text-xs font-semibold text-[var(--color-brand-muted)] mb-1 uppercase">
+                  {label}
+                </label>
+                <input
+                  id={`edit-equipe-${field}`}
+                  type={type}
+                  required={field === 'nom'}
+                  disabled={loadingUpdate}
+                  value={editingEquipe[field]}
+                  onChange={(event) => setEditingEquipe({ ...editingEquipe, [field]: event.target.value })}
+                  className="w-full p-2.5 bg-[var(--color-brand-elevated)] border border-[var(--color-brand-border)] focus:border-[var(--color-brand-gold)] rounded-lg text-sm text-[var(--color-brand-cream)] focus:outline-none"
+                />
+              </div>
+            ))}
+            <div>
+              <label htmlFor="edit-equipe-statut" className="block text-xs font-semibold text-[var(--color-brand-muted)] mb-1 uppercase">Statut</label>
+              <select
+                id="edit-equipe-statut"
+                value={editingEquipe.statut}
+                disabled={loadingUpdate}
+                onChange={(event) => setEditingEquipe({ ...editingEquipe, statut: event.target.value })}
+                className="w-full p-2.5 bg-[var(--color-brand-elevated)] border border-[var(--color-brand-border)] rounded-lg text-sm text-[var(--color-brand-cream)]"
+              >
+                <option value="DISPONIBLE">Disponible</option>
+                <option value="EN_MISSION">En mission</option>
+                <option value="HORS_SERVICE">Hors service</option>
+              </select>
+            </div>
+            <div className="flex justify-end gap-2 pt-3 border-t border-[var(--color-brand-border)]">
+              <Button type="button" variant="outline" size="sm" disabled={loadingUpdate} onClick={() => setEditingEquipe(null)}>Annuler</Button>
+              <Button type="submit" variant="primary" size="sm" isLoading={loadingUpdate}>Enregistrer</Button>
+            </div>
+          </form>
+        )}
+      </Modal>
 
       <Modal
         isOpen={isCreateModalOpen}
