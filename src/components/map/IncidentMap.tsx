@@ -44,6 +44,8 @@ function createMarkerIcon(statut: string, priorite: string) {
   const isCritical = priorite === 'CRITIQUE' || statut === 'NOUVELLE';
   const color = isCritical
     ? '#dc2626'
+    : statut === 'SUR_LES_LIEUX'
+    ? '#3b82f6'
     : statut === 'EQUIPE_EN_ROUTE'
     ? '#eab308'
     : statut === 'EN_COURS'
@@ -91,8 +93,9 @@ export const IncidentMap: React.FC<Props> = ({
         style={{ height: '100%', width: '100%' }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
         />
 
         {incidents.map((incident) => (

@@ -289,12 +289,12 @@ export const AlerteDetail: React.FC = () => {
                 Position Géographique GPS
               </h3>
               <a
-                href={`https://www.google.com/maps?q=${alerte.latitude},${alerte.longitude}`}
+                href={`https://www.openstreetmap.org/?mlat=${alerte.latitude}&mlon=${alerte.longitude}#map=16/${alerte.latitude}/${alerte.longitude}`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs text-[var(--color-brand-gold)] hover:underline flex items-center gap-1 self-start sm:self-auto"
               >
-                Ouvrir dans Google Maps
+                Ouvrir dans OpenStreetMap
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
@@ -564,6 +564,7 @@ export const AlerteDetail: React.FC = () => {
             >
               <option value="EN_COURS">⏳ En cours d'analyse</option>
               <option value="EQUIPE_EN_ROUTE">🚔 Équipe en route</option>
+              <option value="SUR_LES_LIEUX">Sur les lieux</option>
               <option value="RESOLUE">✅ Résolue (Mission accomplie)</option>
               <option value="FAUSSE_ALERTE">⚠️ Fausse alerte</option>
               <option value="ANNULEE">❌ Annulée</option>

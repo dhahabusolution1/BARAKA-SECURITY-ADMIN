@@ -97,6 +97,7 @@ export const AlertesList: React.FC = () => {
               <option value="RECUE">📥 Reçue</option>
               <option value="EN_COURS">⏳ En cours</option>
               <option value="EQUIPE_EN_ROUTE">🚔 Équipe en route</option>
+              <option value="SUR_LES_LIEUX">Sur les lieux</option>
               <option value="RESOLUE">✅ Résolue</option>
               <option value="ANNULEE">❌ Annulée</option>
               <option value="FAUSSE_ALERTE">⚠️ Fausse alerte</option>

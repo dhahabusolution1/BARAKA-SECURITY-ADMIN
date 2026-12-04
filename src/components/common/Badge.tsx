@@ -5,6 +5,7 @@ type BadgeVariant =
   | 'RECUE'
   | 'EN_COURS'
   | 'EQUIPE_EN_ROUTE'
+  | 'SUR_LES_LIEUX'
   | 'RESOLUE'
   | 'ANNULEE'
   | 'FAUSSE_ALERTE'
@@ -58,6 +59,12 @@ const VARIANT_CONFIGS: Record<
     text: 'text-yellow-300',
     border: 'border-yellow-700/80',
     dot: 'bg-yellow-400',
+  },
+  SUR_LES_LIEUX: {
+    label: 'Sur les lieux',
+    bg: 'bg-blue-950/70',
+    text: 'text-blue-300',
+    border: 'border-blue-700/80',
   },
   RESOLUE: {
     label: 'Résolue',

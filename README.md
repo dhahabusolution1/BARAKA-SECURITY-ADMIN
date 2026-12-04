@@ -22,7 +22,7 @@ L'application intègre le **Design System BARAKA SECURITY** inspiré du logo off
 * **Styling & Design System** : Tailwind CSS 4.3.x (`@tailwindcss/vite`)
 * **Client API & Temps Réel** : Apollo Client 4.2.x (`@apollo/client/react`) + `graphql-ws` 6.2.x
 * **Routage** : React Router 7.18.x
-* **Cartographie Tactique** : React-Leaflet 5.0.x + Leaflet 1.9.x (Thème sombre CartoDB)
+* **Cartographie Tactique** : React-Leaflet 5.0.x + Leaflet 1.9.x (fond de carte OpenStreetMap)
 * **Visualisation & Graphiques** : Recharts 3.8.x
 * **Gestion d'État** : Zustand 5.0.x (avec persistance locale `localStorage`)
 * **Iconographie** : Lucide React 1.31.x
@@ -50,7 +50,7 @@ app/admin/
 │   │   │   ├── Layout.tsx      # Structure générale de l'interface
 │   │   │   └── ProtectedRoute.tsx # Gardien de route avec contrôle des rôles (RBAC)
 │   │   └── map/
-│   │       └── IncidentMap.tsx # Carte Leaflet dark mode, marqueurs animés et popups audios
+│   │       └── IncidentMap.tsx # Carte Leaflet OpenStreetMap, marqueurs animés et popups audios
 │   ├── graphql/
 │   │   ├── client.ts           # Configuration Apollo Client 4.2 (HTTP + WebSocket split link)
 │   │   └── operations.ts       # Requêtes, Mutations & Abonnements GraphQL
@@ -91,7 +91,7 @@ app/admin/
    * Historique complet et horodaté des transitions de statut.
 4. **Carte Tactique des Incidents** :
    * Affichage cartographique sur fond sombre avec pulsation visuelle des incidents critiques.
-   * Popups enrichies avec aperçu vocal et lien d'ouverture Google Maps.
+   * Popups enrichies avec aperçu vocal et lien d'ouverture OpenStreetMap.
 5. **Gestion des Équipes & Effectifs** :
    * Suivi des statuts (Disponible, En mission, Hors service).
    * Composition des effectifs par équipe (Chef d'équipe, Paramédic, Sécurité).
@@ -144,3 +144,5 @@ Sur la page de connexion (`/login`), des boutons d'accès rapide permettent de s
 * 👑 **Super Admin** : `superadmin@barakasecurity.com` / `Baraka@2026`
 * 🎧 **Opérateur 1** : `operateur1@barakasecurity.com` / `Baraka@2026`
 * 🛡️ **Admin** : `admin@barakasecurity.com` / `Baraka@2026`
+
+Le fond de carte utilise les tuiles standard OpenStreetMap, sans clé API. Attribution visible, zoom limité à 19. Conditions du service : https://operations.osmfoundation.org/policies/tiles/.

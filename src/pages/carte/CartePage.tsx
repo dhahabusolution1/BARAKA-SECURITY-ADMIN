@@ -27,7 +27,7 @@ export const CartePage: React.FC = () => {
   const allAlertes = data?.alertes?.items || [];
   const displayedAlertes = filterActiveOnly
     ? allAlertes.filter((a: any) =>
-        ['NOUVELLE', 'RECUE', 'EN_COURS', 'EQUIPE_EN_ROUTE'].includes(a.statut)
+        ['NOUVELLE', 'RECUE', 'EN_COURS', 'EQUIPE_EN_ROUTE', 'SUR_LES_LIEUX'].includes(a.statut)
       )
     : allAlertes;
 
